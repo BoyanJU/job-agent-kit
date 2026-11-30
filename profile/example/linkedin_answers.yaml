@@ -1,0 +1,34 @@
+# LinkedIn Easy Apply answers (English questions). Keys are words that appear in the question (case-insensitive).
+# [SELF] = you answer it yourself each time; [ASK] = the agent asks once and saves it here.
+# LinkedIn 英文问题答案；键是问题里会出现的词。
+
+contact:
+  first name: Alex
+  last name: Chen
+  email: alex.chen@example.com
+  phone country code: "[SELF]"
+  mobile phone number: "[SELF]"
+  city: Singapore
+  linkedin: https://www.linkedin.com/in/alex-chen-example
+
+education:
+  school: Nanyang Technological University
+  degree: MSc Business Analytics
+  graduation date: Jun 2027
+
+work_authorization:
+  work authorization: Student Pass
+  legally authorized to work in singapore: "[SELF]"   # yes/no questions: decide per job
+  require sponsorship: "[SELF]"
+
+experience:
+  years of experience: "0"
+
+availability:
+  start date: March 2027
+  days per week: "1-2 days/week until Feb 2027; full-time from Mar 2027"
+  notice period: Immediately
+
+other:
+  how did you hear: LinkedIn
+  expected salary: "[SELF]"

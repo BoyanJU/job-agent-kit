@@ -1,0 +1,29 @@
+<html><body>
+<h1>Finance Data Analyst Intern · Mock Co</h1>
+<button class="jobs-apply-button" aria-label="Easy Apply to Finance Data Analyst Intern" onclick="document.getElementById('dlg').style.display='block'">Easy Apply</button>
+<div id="dlg" role="dialog" style="display:none">
+  <div class="step" id="s1">
+    <div><label for="fn">First name</label><input id="fn" type="text"></div>
+    <div><label for="em">Email address</label><input id="em" type="text"></div>
+    <div><label for="ph">Mobile phone number</label><input id="ph" type="tel"></div>
+    <div><span>Upload resume</span><input type="file" id="cv" accept=".pdf,.doc,.docx" style="display:none"></div>
+  </div>
+  <div class="step" id="s2" style="display:none">
+    <fieldset><legend>Are you legally authorized to work in Singapore?</legend>
+      <input type="radio" name="auth" id="y"><label for="y">Yes</label>
+      <input type="radio" name="auth" id="n"><label for="n">No</label>
+    </fieldset>
+  </div>
+  <div class="step" id="s3" style="display:none"><p>Review your application</p></div>
+  <button id="next" onclick="nextStep()">Next</button>
+  <button id="submit" style="display:none" onclick="window.submitted=true">Submit application</button>
+</div>
+<script>
+let cur = 1;
+function nextStep(){
+  document.getElementById('s'+cur).style.display='none'; cur++;
+  document.getElementById('s'+cur).style.display='block';
+  if (cur===3){ document.getElementById('next').remove(); document.getElementById('submit').style.display='inline'; }
+}
+</script>
+</body></html>

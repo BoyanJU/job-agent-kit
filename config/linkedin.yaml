@@ -1,0 +1,24 @@
+# LinkedIn settings shared by everyone. Personal answers live in profile/<you>/linkedin_answers.yaml.
+
+search:
+  location: Singapore
+  geo_id: "102454443"       # LinkedIn geoId for Singapore. Find yours: search on LinkedIn, copy geoId= from the URL
+  easy_apply_only: true     # f_AL=true
+  job_types: [I]            # I = Internship, F = Full-time, C = Contract (e.g. [I, F])
+  posted_within: r86400     # r86400 = past 24 h, r604800 = past week
+  # Keywords come from profile/<you>/preferences.yaml -> directions.*.keywords_en
+
+apply:
+  daily_cap: 10             # max applications prepared per day (protects your account)
+  delay_seconds: [4, 9]     # random wait between steps
+  stop_before_submit: true  # REQUIRED. The tool always stops before Submit; you review and submit.
+  resume_max_mb: 2          # LinkedIn resume limit
+  prefer_pdf: true
+
+# All page selectors live here: if LinkedIn changes its layout, edit only this block.
+selectors:
+  easy_apply_button: "button.jobs-apply-button, button:has-text('Easy Apply'), button:has-text('快速申请')"
+  dialog: "div[role='dialog']"
+  next_buttons: ["Next", "Continue to next step", "Review", "Review your application", "下一步", "继续", "检查"]
+  submit_buttons: ["Submit application", "Submit", "提交申请", "提交"]
+  error_text: ".artdeco-inline-feedback--error"

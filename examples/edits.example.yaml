@@ -1,0 +1,25 @@
+# Example edit list for the demo master. Run:
+#   python -m jobagent.resume.build examples/edits.example.yaml
+# An LLM writes a file like this from a job description; Python applies it to the master .docx.
+# 示例改动清单：大模型按 JD 写出这样的文件，Python 在母版上执行，版式不变。
+master: AlexChen_Master_EN.docx
+role: Credit Risk Analyst Intern
+company: ExampleBank
+edits:
+  # 1. Reorder skills to match the job description's wording (facts unchanged)
+  - replace:
+      old: "Financial analysis, budgeting & forecasting, audit, credit risk"
+      new: "Credit risk, financial analysis, audit, budgeting & forecasting"
+
+  # 2. Put the most relevant bullet first inside an entry
+  - swap_paragraphs:
+      a: "Audit Procedures:"
+      b: "Data Reconciliation:"
+
+  # 3. Move a whole entry: swap_paragraphs swaps ONE paragraph, so swap the titles AND the bullets.
+  #    Each project here is 1 title + 1 bullet. Uncomment both lines to move the dashboard project to the top.
+  # - swap_paragraphs: {a: "Loan Default Prediction", b: "Retail Sales Dashboard"}
+  # - swap_paragraphs: {a: "Compared logistic regression", b: "Designed the revenue and margin"}
+
+  # 4. Drop a low-relevance bullet
+  - delete_paragraph: "Built a weekly Excel report of staff hours"

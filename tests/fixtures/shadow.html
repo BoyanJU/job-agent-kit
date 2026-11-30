@@ -1,0 +1,4 @@
+<html><body><div id="status"></div><script>function show(f){document.getElementById("status").innerText+=" 已上传:"+f.name;}</script>
+<x-uploader></x-uploader>
+<script>customElements.define('x-uploader',class extends HTMLElement{constructor(){super();const r=this.attachShadow({mode:'open'});r.innerHTML='<span>上传简历</span><input type=file>';r.querySelector('input').onchange=e=>show(e.target.files[0]);}});</script>
+</body></html>

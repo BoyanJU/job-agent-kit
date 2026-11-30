@@ -1,0 +1,4 @@
+<html><body><div id="status"></div><script>function show(f){document.getElementById("status").innerText+=" 已上传:"+f.name;}</script>
+<div>证件照 <input type="file" id="photo" accept="image/*" style="display:none" onchange="show(this.files[0])"></div>
+<div class="row"><span>上传简历附件</span><input type="file" id="cv" name="resume" style="opacity:0;width:0;height:0" onchange="show(this.files[0])"><button>选择文件</button></div>
+</body></html>

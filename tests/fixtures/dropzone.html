@@ -1,0 +1,4 @@
+<html><body><div id="status"></div><script>function show(f){document.getElementById("status").innerText+=" 已上传:"+f.name;}</script>
+<div id="dz" style="width:300px;height:100px;border:2px dashed #999">把简历拖到这里</div>
+<script>const dz=document.getElementById('dz');dz.addEventListener('dragover',e=>e.preventDefault());dz.addEventListener('drop',e=>{e.preventDefault();show(e.dataTransfer.files[0]);});</script>
+</body></html>

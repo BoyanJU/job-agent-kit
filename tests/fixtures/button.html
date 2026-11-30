@@ -1,0 +1,3 @@
+<html><body><div id="status"></div><script>function show(f){document.getElementById("status").innerText+=" 已上传:"+f.name;}</script>
+<button id="b" onclick="const i=document.createElement('input');i.type='file';i.onchange=()=>show(i.files[0]);i.click();">点击上传附件</button>
+</body></html>

@@ -1,0 +1,65 @@
+# Job preferences for the fictional demo candidate Alex Chen / 陈晓.
+# Copy the whole profile/example/ folder to profile/me/ and edit it (or let the agent do it, see START.md).
+# 求职偏好：复制到 profile/me/ 后改成你自己的。
+
+candidate:
+  name_en: Alex Chen
+  name_zh: 陈晓
+  file_prefix: {en: AlexChen, zh: 陈晓}      # tailored files are named <prefix>_<role>_<company>.docx
+  status: MSc Business Analytics student, graduating Jun 2027
+  work_authorization_sg: Student Pass
+
+lines:                                      # 投递线：每条线一个地区 + 岗位类型
+  - id: sg_intern
+    name: Singapore internships
+    region: Singapore
+    job_type: internship
+    resume_language: en
+    channels: [linkedin_easy_apply, company_site]
+    availability: "Part-time 1-2 days/week until Feb 2027; full-time Mar-Jun 2027"
+    latest_start: 2027-03
+    daily_quota: 3
+  - id: cn_campus
+    name: China campus recruiting (校招)
+    region: China
+    job_type: campus_fulltime
+    resume_language: zh
+    channels: [company_site]
+    graduation_cohorts: [2027-06]
+    daily_quota: 3
+
+directions:                                 # 简历方向：每个方向一组关键词 + 用哪份母版
+  A:
+    name: Finance & FinTech
+    master_en: AlexChen_Master_EN.docx
+    master_zh: 陈晓_母版_中文.docx
+    keywords_en: [Financial Analyst, FP&A, FinTech Analyst, Finance Intern]
+    keywords_zh: [财务分析, 金融科技, 财务管培生]
+  B:
+    name: Data & Business Analytics
+    master_en: AlexChen_Master_EN.docx
+    master_zh: 陈晓_母版_中文.docx
+    keywords_en: [Data Analyst, Business Analyst, BI Analyst, Analytics Intern]
+    keywords_zh: [数据分析, 商业分析, 经营分析]
+
+preferred_industries: [fintech, banking, consulting, e-commerce]
+priority_companies: []                      # e.g. [Grab, DBS]  名单内的公司加分
+
+exclude:                                    # 命中即不推荐
+  - {id: pure_sales, keywords: [Sales Representative, Sales Executive, 销售代表, 电销]}
+  - {id: citizen_only, applies_to: sg_intern, keywords: [Singapore Citizens only, Singaporeans only, Citizens or PR only]}
+  - {id: undergrad_only, keywords: [undergraduate only, penultimate year, 仅限本科]}
+
+scoring:                                    # 满分 100
+  total: 100
+  tailor_threshold: 50                      # score >= 50: tailor the resume; < 50: send the master as is
+  weights: {direction_match: 35, experience_skill_match: 25, time_eligibility: 20, industry_preference: 10, company_priority: 10}
+
+cities:                                     # 中国校招目标城市
+  applies_to: cn_campus
+  targets: [上海, 深圳, 杭州, 北京]
+  others: allow_with_flag
+
+resume_rules:
+  banned_terms: []                          # words that must never appear, e.g. a tool you don't want listed
+  max_pages: {en: 1, zh: 1}
